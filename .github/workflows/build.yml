@@ -65,8 +65,9 @@ jobs:
           files: ww_unlockfps-cn.zip
           name: ${{ github.ref_name }}
           body: |
-            同步上游 [v1.6.7](https://github.com/30launchers/WutheringWaves-FPS-unlocker/releases/tag/v1.6.7)：Fix Advanced Features。
+            同步上游 [v1.7.1](https://github.com/30launchers/WutheringWaves-FPS-unlocker/releases/tag/v1.7.1)：新增移动端 UI 启动支持。
 
+            新增“启用移动端 UI”实验性选项，启动前开启后可使用移动端界面与触控输入逻辑。
             高级功能（FOV / 注入）改为 Dumper-7 结构扫描找偏移，游戏更新后不容易再废；扫不到再回落老特征码。
             GUI 汉化，C++ 插件由 Actions 现场编译后嵌入。
 

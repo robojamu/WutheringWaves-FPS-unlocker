@@ -65,12 +65,16 @@ jobs:
           files: ww_unlockfps-cn.zip
           name: ${{ github.ref_name }}
           body: |
-            同步上游 [v1.7.1](https://github.com/30launchers/WutheringWaves-FPS-unlocker/releases/tag/v1.7.1)：新增移动端 UI 启动支持。
+            同步上游 [v1.7.2-dev](https://github.com/30launchers/WutheringWaves-FPS-unlocker/releases/tag/v1.7.2-dev)：Fix Advanced Features（同时包含 v1.7.1 与 v1.7.1-dev 更新）。
 
-            新增“启用移动端 UI”实验性选项，启动前开启后可使用移动端界面与触控输入逻辑。
-            高级功能（FOV / 注入）改为 Dumper-7 结构扫描找偏移，游戏更新后不容易再废；扫不到再回落老特征码。
-            GUI 汉化，C++ 插件由 Actions 现场编译后嵌入。
+            **本次更新**
+            - **修复高级功能（v1.7.2-dev）**：按上游重新 dump 261222 新版游戏 Dumper-7 CppSDK 结构；修复去除视角虚化 `CharRenderingComponent` 偏移（`0x0698` → `0x06A8`）；修复 UID 隐藏扫描字段（`AllUIItem` → `AllRaycastTarget`）。
+            - **降低高级插件卡顿开销（v1.7.1-dev / PR #6）**：移除后台高频 `BackgroundSearchLoop` 与无效的 100 线程争锁，未搜到 UID 时重试间隔由 150ms 调整为 2s，关闭自定义 FOV 时仅重置一次 `FOV(0)` 而非每 100ms 反复调用，缓解帧时间波动。
+            - **移动端 UI 支持（v1.7.1）**：新增「选项 > 启用移动端 UI」实验性开关，启动游戏前开启可使用移动端界面与触控输入逻辑。
+            - 界面全程中文，C++ 插件由 GitHub Actions 现场编译后嵌入。
 
-            需要安装 [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0)。
+            **安装**：解压 `ww_unlockfps-cn.zip` 运行，需 [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0)。
+
+            汉化版 fork 自 [30launchers/WutheringWaves-FPS-unlocker](https://github.com/30launchers/WutheringWaves-FPS-unlocker)，保留原作者 MIT 协议与全部提交历史。
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
